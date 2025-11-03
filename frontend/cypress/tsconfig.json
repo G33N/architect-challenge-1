@@ -1,0 +1,15 @@
+{
+  "extends": "../tsconfig.cypress.json",
+  "compilerOptions": {
+    "types": ["cypress", "node", "@types/mocha"],
+    "isolatedModules": false
+  },
+  "include": [
+    "../cypress.config.ts",
+    "../cypress.d.ts",
+    "**/*.ts",
+    "support/**/*.ts",
+    "e2e/**/*.ts"
+  ]
+}
+

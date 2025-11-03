@@ -1,0 +1,55 @@
+{
+  "name": "task-management-microservices",
+  "version": "1.0.0",
+  "description": "Microservices-based task management application with NestJS backend and React frontend",
+  "private": true,
+  "scripts": {
+    "install:all": "npm install && cd services/auth-service && npm install && cd ../tasks-service && npm install && cd ../../frontend && npm install",
+    "dev": "concurrently \"npm run dev:auth\" \"npm run dev:tasks\" \"npm run dev:frontend\"",
+    "dev:auth": "cd services/auth-service && npm run start:dev",
+    "dev:tasks": "cd services/tasks-service && npm run start:dev",
+    "dev:frontend": "cd frontend && npm run dev",
+    "build:all": "npm run build:auth && npm run build:tasks && npm run build:frontend",
+    "build:auth": "cd services/auth-service && npm run build",
+    "build:tasks": "cd services/tasks-service && npm run build",
+    "build:frontend": "cd frontend && npm run build",
+    "test:all": "npm run test:auth && npm run test:tasks && npm run test:frontend",
+    "test:auth": "cd services/auth-service && npm test",
+    "test:tasks": "cd services/tasks-service && npm test",
+    "test:frontend": "cd frontend && npm test",
+    "test:auth:cov": "cd services/auth-service && npm run test:cov",
+    "test:tasks:cov": "cd services/tasks-service && npm run test:cov",
+    "test:frontend:cov": "cd frontend && npm run test:coverage",
+    "test:frontend:e2e": "cd frontend && npm run test:e2e",
+    "test:frontend:e2e:open": "cd frontend && npm run test:e2e:open",
+    "test:frontend:e2e:headed": "cd frontend && npm run test:e2e:headed",
+    "docker:up": "docker-compose up -d",
+    "docker:down": "docker-compose down",
+    "docker:logs": "docker-compose logs -f",
+    "docker:clean": "docker-compose down -v",
+    "db:up": "docker-compose up -d postgres-auth postgres-tasks",
+    "db:down": "docker-compose stop postgres-auth postgres-tasks",
+    "check-ports": "node scripts/check-ports.js",
+    "lint:all": "npm run lint:auth && npm run lint:tasks && npm run lint:frontend",
+    "lint:auth": "cd services/auth-service && npm run lint",
+    "lint:tasks": "cd services/tasks-service && npm run lint",
+    "lint:frontend": "cd frontend && npm run lint"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  },
+  "engines": {
+    "node": ">=20.0.0",
+    "npm": ">=10.0.0"
+  },
+  "keywords": [
+    "microservices",
+    "nestjs",
+    "react",
+    "typescript",
+    "task-management"
+  ],
+  "author": "",
+  "license": "ISC"
+}
+
